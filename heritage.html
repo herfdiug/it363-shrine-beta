@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muak Lek Shrine Guide — Heritage</title>
+  <meta name="description" content="Five documented features of the Chinese shrine in Muak Lek.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          shrine: { 50:'#fdf6f0', 100:'#f9e7d8', 200:'#f0c6a8', 400:'#d98c4a', 600:'#a63d2a', 700:'#8a2f22', 900:'#4a1a12' },
+          jade:  { 500:'#0f766e', 600:'#115e59', 700:'#134e4a' }
+        },
+        fontFamily: { display: ['Georgia', 'serif'], body: ['system-ui', 'sans-serif'] }
+      } }
+    }
+  </script>
+</head>
+<body class="bg-shrine-50 font-body text-stone-800 antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-shrine-700 focus:px-3 focus:py-2 focus:text-white">Skip to content</a>
+
+  <header class="border-b border-shrine-100 bg-white/90 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <a href="index.html" class="text-lg font-bold text-shrine-700">ศาลเจ้าพ่อมวกเหล็ก · Muak Lek Shrine Guide</a>
+      <nav aria-label="Main" class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        <a href="index.html" class="text-stone-600 hover:text-shrine-700">Home</a>
+        <a href="heritage.html" aria-current="page" class="font-semibold text-shrine-700 underline decoration-2 underline-offset-4">Heritage</a>
+        <a href="visit.html" class="text-stone-600 hover:text-shrine-700">Visit</a>
+        <button id="lang-toggle" type="button" class="rounded-full border border-shrine-200 px-3 py-1 text-xs font-semibold text-shrine-700 hover:bg-shrine-100">
+          <span data-lang-label>ไทย</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="mx-auto max-w-6xl px-4 py-10">
+    <h1 class="font-display text-3xl text-shrine-900 sm:text-4xl">
+      <span data-en>The heritage collection</span><span data-th hidden>คลังมรดกวัฒนธรรม</span>
+    </h1>
+    <p class="mt-3 max-w-2xl text-stone-700">
+      <span data-en>Each entry names what is visible, where it is, and what it means. Descriptions are drafted by the team and checked by our knowledge-holder before publication.</span>
+      <span data-th hidden>แต่ละรายการบอกสิ่งที่มองเห็น ตำแหน่ง และความหมาย ข้อความร่างโดยทีมและผ่านการตรวจทานโดยผู้รู้ประจำโครงการก่อนเผยแพร่</span>
+    </p>
+
+    <div class="mt-8 rounded-xl border border-shrine-100 bg-white p-5">
+      <label for="heritage-search" class="block text-sm font-semibold text-shrine-800">
+        <span data-en>Find an entry</span><span data-th hidden>ค้นหารายการ</span>
+      </label>
+      <input id="heritage-search" type="search" autocomplete="off"
+             aria-describedby="heritage-count heritage-status"
+             placeholder="Lantern, guardian, donor…"
+             class="mt-2 w-full rounded-lg border border-shrine-200 px-3 py-2 text-sm focus:border-shrine-600 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-shrine-600">
+      <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filter by part of the site">
+        <button type="button" data-filter="all" aria-pressed="true" class="rounded-full border border-shrine-200 px-3 py-1 text-xs font-semibold text-shrine-700 hover:bg-shrine-100">All</button>
+        <button type="button" data-filter="structure" aria-pressed="false" class="rounded-full border border-shrine-200 px-3 py-1 text-xs font-semibold text-shrine-700 hover:bg-shrine-100">Structure</button>
+        <button type="button" data-filter="image" aria-pressed="false" class="rounded-full border border-shrine-200 px-3 py-1 text-xs font-semibold text-shrine-700 hover:bg-shrine-100">Images</button>
+        <button type="button" data-filter="people" aria-pressed="false" class="rounded-full border border-shrine-200 px-3 py-1 text-xs font-semibold text-shrine-700 hover:bg-shrine-100">People</button>
+      </div>
+      <p id="heritage-count" class="mt-3 text-xs font-semibold text-stone-600" aria-live="off">5 of 5 entries shown</p>
+      <p id="heritage-loading" class="mt-2 text-xs text-stone-600" hidden role="status">Filtering entries…</p>
+      <p id="heritage-empty" class="mt-2 rounded-lg bg-shrine-100 p-3 text-sm text-shrine-900" hidden role="status">
+        <span data-en>No entries match that search. Try a different word, or choose All.</span>
+        <span data-th hidden>ไม่พบรายการที่ตรงกับการค้นหา ลองใช้คำอื่น หรือเลือกทั้งหมด</span>
+      </p>
+      <p id="heritage-status" class="sr-only" role="status"></p>
+    </div>
+
+    <ul id="heritage-list" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <li data-heritage-card data-category="structure" class="rounded-xl border border-shrine-100 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-jade-600">01</p>
+        <h2 class="mt-1 text-lg font-semibold text-shrine-800"><span data-en>The gateway</span><span data-th hidden>ซุ้มประตู</span></h2>
+        <img src="img/gateway.jpg" alt="The painted shrine gateway seen from the street, flanked by two carved green stone guardian lions, with Chinese and Thai inscriptions on the pillars." class="mt-3 w-full rounded-lg object-cover" width="900" height="1600" loading="lazy">
+        <p class="mt-3 text-sm leading-relaxed text-stone-700"><span data-en>A painted archway with carved dragons and paired inscriptions in Chinese and Thai, marking the way from the street into the shrine courtyard.</span><span data-th hidden>ซุ้มประตูสีสันสดใสพร้อมมังกรแกะสลักและอักษรคู่จีน–ไทย เป็นทางจากถนนเข้าสู่ลานศาลเจ้า</span></p>
+      </li>
+      <li data-heritage-card data-category="image" class="rounded-xl border border-shrine-100 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-jade-600">02</p>
+        <h2 class="mt-1 text-lg font-semibold text-shrine-800"><span data-en>Guardian lions</span><span data-th hidden>สิงห์ผู้พิทักษ์</span></h2>
+        <img src="img/stairs.jpg" alt="A flight of stone steps leading down from the street into the shrine courtyard, with a handrail along the middle and red lanterns overhead." class="mt-3 w-full rounded-lg object-cover" width="900" height="1600" loading="lazy">
+        <p class="mt-3 text-sm leading-relaxed text-stone-700"><span data-en>A pair of stone lions at the foot of the stairs, one on each side of the entrance, facing outward.</span><span data-th hidden>สิงห์หินคู่หนึ่งที่เชิงบันได ตั้งอยู่สองข้างทางเข้า หันหน้า ออกสู่ภายนอก</span></p>
+      </li>
+      <li data-heritage-card data-category="image" class="rounded-xl border border-shrine-100 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-jade-600">03</p>
+        <h2 class="mt-1 text-lg font-semibold text-shrine-800"><span data-en>Roof dragons</span><span data-th hidden>มังกรบนหลังคา</span></h2>
+        <p class="mt-2 text-sm leading-relaxed text-stone-700"><span data-en>Glazed figures along the roof ridge, with a flaming pearl between two dragons at the centre.</span><span data-th hidden>รูปปั้นเคลือบสีตลอดสันหลังคา มีไข่มุกเพลิงอยู่ระหว่างมังกรสองตัวตรงกลาง</span></p>
+      </li>
+      <li data-heritage-card data-category="image" class="rounded-xl border border-shrine-100 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-jade-600">04</p>
+        <h2 class="mt-1 text-lg font-semibold text-shrine-800"><span data-en>Lanterns</span><span data-th hidden>โคมไฟ</span></h2>
+        <img src="img/courtyard.jpg" alt="The shrine courtyard with a covered notice area, red paper lanterns hanging above the walkway and the low shrine buildings behind." class="mt-3 w-full rounded-lg object-cover" width="900" height="1600" loading="lazy">
+        <p class="mt-3 text-sm leading-relaxed text-stone-700"><span data-en>Red paper lanterns hung above the courtyard and around the smaller shrine, lit for festivals.</span><span data-th hidden>โคมกระดาษสีแดงแขวนเหนือลานศาลเจ้าและรอบศาลเล็ก เปิดไฟในเทศกาล</span></p>
+      </li>
+      <li data-heritage-card data-category="people" class="rounded-xl border border-shrine-100 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-jade-600">05</p>
+        <h2 class="mt-1 text-lg font-semibold text-shrine-800"><span data-en>The donor board</span><span data-th hidden>ป้ายผู้ร่วมบริจาค</span></h2>
+        <p class="mt-2 text-sm leading-relaxed text-stone-700"><span data-en>A public list of donors from the 2568 Buddhist Era restoration, showing how the shrine is maintained by the community.</span><span data-th hidden>รายชื่อผู้บริจาคจากการบูรณะ พ.ศ. ๒๕๖๘ แสดงให้เห็นว่าศาลเจ้าดูแลโดยชุมชน</span></p>
+      </li>
+      <li class="rounded-xl border border-dashed border-shrine-200 bg-white/60 p-5">
+        <h2 class="text-lg font-semibold text-shrine-800"><span data-en>More entries coming</span><span data-th hidden>รายการเพิ่มเติมกำลังมา</span></h2>
+        <p class="mt-2 text-sm text-stone-600"><span data-en>Additional features will be added after review with the knowledge-holder.</span><span data-th hidden>จะเพิ่มรายการอื่นหลังการตรวจทานกับผู้รู้ประจำโครงการ</span></p>
+      </li>
+    </ul>
+  </main>
+
+  <footer class="border-t border-shrine-100 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-8 text-sm text-stone-600">
+      <p><span data-en>Student project · IT363 Front-End Web Development · AIU</span><span data-th hidden>โครงงานนักศึกษา · IT363 · มหาวิทยาลัยเอไอียู</span></p>
+      <p class="mt-2">Raymond Shalom Kanast · Andreas Simbolon</p>
+    </div>
+  </footer>
+
+  <script src="lang.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
